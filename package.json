@@ -1,0 +1,13 @@
+{
+  "name": "oriz-tools-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ORIZ AI tools at /tools/ai/.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --dir site dev",
+    "build": "pnpm --dir site build",
+    "test": "pnpm --dir site test"
+  }
+}

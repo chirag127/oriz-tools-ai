@@ -1,0 +1,34 @@
+---
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { relatedTo, toolBySlug } from '~/lib/tools';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const tool = toolBySlug(slug);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: tool.name,
+    description: tool.description,
+    url: `https://oriz.in/tools/ai/${tool.slug}/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+const privacyNote = slug === 'image-generate'
+  ? 'Your description is sent to Pollinations, a free image service. Nothing else leaves your device.'
+  : slug === 'alt-text'
+    ? 'A small resized copy of your image is sent to a free AI service. The original file stays on your device.'
+    : 'Your text is sent to a free third-party AI service (Chrome built-in AI stays on your device). Do not enter private data.';
+---
+
+<BaseLayout title={tool.title} description={tool.description} jsonLd={jsonLd} crumbs={[{ label: tool.name, href: `/tools/ai/${tool.slug}/` }]}>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs} related={relatedTo(slug)} privacyNote={privacyNote}>
+    <slot />
+  </ToolPage>
+</BaseLayout>

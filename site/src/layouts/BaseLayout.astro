@@ -1,0 +1,31 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import { TOOLS } from '~/lib/tools';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+  crumbs?: { label: string; href: string }[];
+}
+const { title, description, jsonLd = [], crumbs = [] } = Astro.props;
+const nav = [
+  { label: 'Tools', href: '/tools/' },
+  { label: 'AI tools', href: '/tools/ai/' },
+];
+const tools = TOOLS.map((t) => ({ label: t.name, href: `/tools/ai/${t.slug}/` }));
+const breadcrumbs = [
+  { label: 'Tools', href: '/tools/' },
+  { label: 'AI', href: '/tools/ai/' },
+  ...crumbs,
+];
+---
+
+<Base title={title} description={description} siteName="ORIZ Tools" siteUrl="https://oriz.in" jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <Header slot="header" name="ORIZ Tools" homeHref="/tools/" section="AI tools" nav={nav} tools={tools} />
+  <slot />
+  <Footer slot="footer" name="ORIZ Tools" blurb="Free tools that run in your browser." sectionTitle="Tools" links={nav} toolsTitle="AI tools" tools={tools} more={[]} credit="AI answers come from third-party services. Do not enter private data." />
+</Base>

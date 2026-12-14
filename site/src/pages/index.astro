@@ -1,0 +1,22 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { TOOLS } from '~/lib/tools';
+---
+
+<BaseLayout title="AI Tools (Free)" description="Free AI tools in your browser: rewrite, summarize, fix grammar, write image alt text, generate images and translate.">
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">AI tools</h1>
+    <p class="text-lg text-muted-foreground">Six free AI tools. No sign-up. Add your own key for faster answers.</p>
+  </div>
+  <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+    {TOOLS.map((t) => (
+      <li>
+        <a href={`/tools/ai/${t.slug}/`} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
+          <span class="font-semibold">{t.name}</span>
+          <span class="text-sm text-muted-foreground">{t.tagline}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-8 text-sm text-muted-foreground">AI answers come from third-party AI services. Your prompts are sent to those services. Do not enter private or sensitive data.</p>
+</BaseLayout>
