@@ -44,7 +44,16 @@ export function AltTextTool() {
     if (!preview) return ai.setError('Choose an image first.');
     setAlt('');
     const reply = await ai.run(altTextMessages(preview, context));
-    if (reply !== undefined) setAlt(cleanAltText(reply));
+    if (reply !== undefined) {
+      setAlt(cleanAltText(reply));
+      return;
+    }
+    // The free keyless services cannot read images. Say so and point to the fix instead of a bare failure.
+    if (Object.keys(ai.keys).length === 0) {
+      ai.setError(
+        'No free service could read the image right now. Image reading works best with a free Gemini key: open "Use your own key (optional)" below, paste it, and press Write alt text again. Chrome built-in AI also works when your browser has it.',
+      );
+    }
   };
 
   return (
