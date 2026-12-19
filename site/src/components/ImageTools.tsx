@@ -2,12 +2,15 @@ import { Button } from '@chirag127/oriz-shell/ui/button';
 import { Input } from '@chirag127/oriz-shell/ui/input';
 import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select';
 import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { ShuffleIcon } from 'lucide-react';
 import { useState } from 'react';
 import { downloadImage, fileToDataUrl } from '~/lib/image';
+import { cleanSeed, improveImagePromptMessages } from '~/lib/writing';
 import {
   ALT_TEXT_MAX,
   altTextMessages,
   cleanAltText,
+  cleanReply,
   IMAGE_SIZES,
   IMAGE_STYLES,
   type ImageSizeId,
@@ -116,10 +119,18 @@ export function ImageGenerateTool() {
   const [url, setUrl] = useState('');
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const [seed, setSeed] = useState(42);
+  const ai = useAi();
+
+  const improve = async () => {
+    if (!prompt.trim()) return ai.setError('Describe the image first.');
+    const reply = await ai.run(improveImagePromptMessages(prompt.trim()));
+    if (reply !== undefined) setPrompt(cleanReply(reply).slice(0, 1000));
+  };
 
   const generate = () => {
     try {
-      setUrl(imageUrl(prompt, { size, style, seed: Math.floor(Math.random() * 1_000_000) }));
+      setUrl(imageUrl(prompt, { size, style, seed: cleanSeed(seed) }));
       setState('loading');
       setMessage('');
     } catch (err) {
@@ -130,7 +141,7 @@ export function ImageGenerateTool() {
 
   const save = async () => {
     try {
-      await downloadImage(url, 'oriz-ai-image.jpg');
+      await downloadImage(url, `oriz-ai-image-${cleanSeed(seed)}.jpg`);
     } catch (err) {
       setMessage(`${describeError(err)} You can also right-click the image and save it.`);
     }
@@ -149,6 +160,36 @@ export function ImageGenerateTool() {
         />
       </Field>
       <div className="flex flex-wrap items-end gap-3">
+        <Button type="button" variant="outline" onClick={improve} disabled={ai.busy || !prompt.trim()}>
+          {ai.busy ? 'Improving…' : 'Improve prompt with AI'}
+        </Button>
+        {ai.busy && (
+          <Button type="button" variant="outline" onClick={ai.stop}>
+            Stop
+          </Button>
+        )}
+      </div>
+      <div className="flex flex-wrap items-end gap-3">
+        <Field id="img-seed" label="Seed" hint="Same seed and prompt give the same image.">
+          <Input
+            id="img-seed"
+            type="number"
+            min={0}
+            step={1}
+            className="w-32"
+            value={seed}
+            onChange={e => setSeed(cleanSeed(Number(e.target.value)))}
+          />
+        </Field>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          aria-label="Random seed"
+          onClick={() => setSeed(Math.floor(Math.random() * 1_000_000))}
+        >
+          <ShuffleIcon aria-hidden="true" />
+        </Button>
         <Field id="img-size" label="Size">
           <NativeSelect id="img-size" value={size} onChange={e => setSize(e.target.value as ImageSizeId)}>
             {IMAGE_SIZES.map(s => (
@@ -168,7 +209,7 @@ export function ImageGenerateTool() {
           </NativeSelect>
         </Field>
         <Button type="button" onClick={generate} disabled={state === 'loading'}>
-          {state === 'loading' ? 'Generating…' : url ? 'New variation' : 'Generate'}
+          {state === 'loading' ? 'Generating…' : 'Generate'}
         </Button>
         <Button type="button" variant="outline" onClick={save} disabled={state !== 'done'}>
           Download
@@ -194,8 +235,9 @@ export function ImageGenerateTool() {
       )}
       <p role="note" className="text-xs text-muted-foreground">
         Your description is sent to Pollinations, a free third-party image service, which makes the image. Do not enter
-        private or sensitive data.
+        private or sensitive data. The service safety filter is on. AI-generated image: check it before you publish it.
       </p>
+      <AiFooter ai={ai} />
     </div>
   );
 }

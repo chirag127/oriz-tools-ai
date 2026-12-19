@@ -1,4 +1,4 @@
-// The six AI tools: copy for the page, steps, FAQ and related links. One place so pages stay short.
+// The AI tools: copy for the page, steps, FAQ and related links. One place so pages stay short.
 
 export interface Faq {
   question: string;
@@ -158,9 +158,9 @@ export const TOOLS: ToolInfo[] = [
       'Create images from a text description with free AI. Pick a size and a style, then download the image.',
     steps: [
       { title: 'Describe the image', text: 'Write what you want to see. Be specific about subject, place and light.' },
-      { title: 'Pick size and style', text: 'Choose square, landscape or portrait, and an optional style.' },
+      { title: 'Pick size, style and seed', text: 'Choose a size, an optional style, and a seed. Press Improve prompt with AI for a richer description.' },
       { title: 'Generate', text: 'Press Generate. The image loads straight from the free image service.' },
-      { title: 'Download', text: 'Press Download, or press New variation for another result.' },
+      { title: 'Download', text: 'Press Download, or press the shuffle button for a new seed and generate again.' },
     ],
     faqs: [
       {
@@ -174,8 +174,67 @@ export const TOOLS: ToolInfo[] = [
       },
       {
         question: 'Why is it slow?',
-        answer: 'A free service can be busy. Wait a few seconds, or press New variation.',
+        answer: 'A free service can be busy. Wait a few seconds, or pick a new seed and try again.',
       },
+      {
+        question: 'What does the seed do?',
+        answer: 'The same prompt, size and seed give the same image again. Change the seed to get a different one.',
+      },
+      COST_FAQ,
+    ],
+  },
+  {
+    slug: 'writing-assistant',
+    name: 'AI Writing Assistant',
+    tagline: 'Draft a blog post, email, essay, story, poem or lyrics, then keep writing.',
+    title: 'AI Writing Assistant (Free, No Sign-up)',
+    description:
+      'Write a first draft with free AI. Pick the type, style, tone and length, then continue the text from where it stops.',
+    steps: [
+      { title: 'Pick the type', text: 'Choose a blog post, email, essay, short story, poem or song lyrics.' },
+      { title: 'Set style, tone and length', text: 'For example plain and friendly, about 280 words.' },
+      { title: 'Write the brief', text: 'Say what the text is about, then press Write a draft.' },
+      { title: 'Edit and continue', text: 'Edit the draft, add a direction if you like, and press Continue writing.' },
+    ],
+    faqs: [
+      {
+        question: 'Is the draft ready to publish?',
+        answer: 'Treat it as a first draft. Check facts, names and numbers, and make it your own.',
+      },
+      {
+        question: 'How much text does Continue writing read?',
+        answer: 'The last 4,000 characters of the draft, so long texts still get a quick answer.',
+      },
+      SERVICES_FAQ,
+      KEY_FAQ,
+      COST_FAQ,
+    ],
+  },
+  {
+    slug: 'headline-ideas',
+    name: 'Headline Ideas',
+    tagline: 'Get headline ideas for an article, with a length check for search titles.',
+    title: 'Headline Idea Generator (Free)',
+    description:
+      'Get 15 template headlines on your device as you type, plus 10 more ideas from free AI. Each shows its length.',
+    steps: [
+      { title: 'Type the topic', text: 'For example "save tax on salary".' },
+      { title: 'Read the template ideas', text: 'Fifteen ideas appear at once. They are made on your device.' },
+      { title: 'Ask AI for more', text: 'Press More ideas with AI for ten more specific ideas.' },
+      { title: 'Copy one', text: 'Press Copy next to the headline you like.' },
+    ],
+    faqs: [
+      {
+        question: 'Why does it show the length?',
+        answer:
+          'Search results often cut titles longer than about 60 characters. Ideas over 60 are marked as long.',
+      },
+      {
+        question: 'Are the template ideas sent anywhere?',
+        answer: 'No. Only the More ideas with AI button sends your topic to a free AI service.',
+      },
+      SERVICES_FAQ,
+      KEY_FAQ,
       COST_FAQ,
     ],
   },

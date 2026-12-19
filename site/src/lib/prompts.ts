@@ -306,6 +306,7 @@ export function imageUrl(prompt: string, opts: ImageOptions = {}): string {
     height: String(size.height),
     nologo: 'true',
     model: 'flux',
+    safe: 'true',
   });
   if (opts.seed !== undefined) params.set('seed', String(Math.trunc(opts.seed)));
   return `${IMAGE_ENDPOINT}/${encodeURIComponent(clean + style.suffix)}?${params.toString()}`;
