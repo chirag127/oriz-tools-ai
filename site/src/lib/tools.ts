@@ -8,9 +8,13 @@ export interface Step {
   title: string;
   text: string;
 }
+export type ToolGroup = 'Text' | 'Writing' | 'Images';
 export interface ToolInfo {
   slug: string;
   name: string;
+  /** Short label for the sidebar and the header menu. */
+  short: string;
+  group: ToolGroup;
   tagline: string;
   title: string;
   description: string;
@@ -38,6 +42,8 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'rewrite',
     name: 'AI Rewrite and Paraphrase',
+    short: 'Rewrite',
+    group: 'Text',
     tagline: 'Rewrite any text in new words, in the tone you pick.',
     title: 'AI Rewrite and Paraphrase Tool (Free)',
     description:
@@ -65,6 +71,8 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'summarize',
     name: 'AI Summarize',
+    short: 'Summarize',
+    group: 'Text',
     tagline: 'Turn a long text into a short summary or a list of key points.',
     title: 'AI Text Summarizer (Free)',
     description: 'Summarize articles and notes with free AI. Pick the length and get a paragraph or bullet points.',
@@ -91,6 +99,8 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'grammar',
     name: 'AI Grammar Fix',
+    short: 'Grammar fix',
+    group: 'Text',
     tagline: 'Fix spelling, grammar and punctuation. See every change.',
     title: 'AI Grammar Checker and Fixer (Free)',
     description:
@@ -121,6 +131,8 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'alt-text',
     name: 'AI Image Alt Text',
+    short: 'Image alt text',
+    group: 'Images',
     tagline: 'Write clear alt text for an image, for screen reader users.',
     title: 'AI Image Alt Text Generator (Free)',
     description:
@@ -152,6 +164,8 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'image-generate',
     name: 'AI Image Generate',
+    short: 'Image generate',
+    group: 'Images',
     tagline: 'Describe a picture and get an image in seconds.',
     title: 'AI Image Generator (Free, No Sign-up)',
     description:
@@ -186,6 +200,8 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'writing-assistant',
     name: 'AI Writing Assistant',
+    short: 'Writing assistant',
+    group: 'Writing',
     tagline: 'Draft a blog post, email, essay, story, poem or lyrics, then keep writing.',
     title: 'AI Writing Assistant (Free, No Sign-up)',
     description:
@@ -213,6 +229,8 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'headline-ideas',
     name: 'Headline Ideas',
+    short: 'Headline ideas',
+    group: 'Writing',
     tagline: 'Get headline ideas for an article, with a length check for search titles.',
     title: 'Headline Idea Generator (Free)',
     description:
@@ -241,6 +259,8 @@ export const TOOLS: ToolInfo[] = [
   {
     slug: 'translate',
     name: 'AI Translate',
+    short: 'Translate',
+    group: 'Text',
     tagline: 'Translate text between 29 languages.',
     title: 'AI Translator (Free, 29 Languages)',
     description: 'Translate text with free AI, including Hindi, Tamil, Bengali, Spanish, French and more. No sign-up.',
@@ -273,13 +293,4 @@ export function toolBySlug(slug: string): ToolInfo {
   const found = TOOLS.find(t => t.slug === slug);
   if (!found) throw new Error(`Unknown AI tool: ${slug}`);
   return found;
-}
-
-/** Links to the other AI tools, for the Related section. `base` is the site base without a trailing slash. */
-export function relatedTo(slug: string, base = '/tools/ai') {
-  return TOOLS.filter(t => t.slug !== slug).map(t => ({
-    name: t.name,
-    tagline: t.tagline,
-    href: `${base}/${t.slug}/`,
-  }));
 }

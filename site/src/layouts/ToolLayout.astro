@@ -1,7 +1,9 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { relatedTo, toolBySlug } from '~/lib/tools';
+import { toolCards } from '~/lib/icons';
+import { toolBySlug } from '~/lib/tools';
 
 interface Props {
   slug: string;
@@ -28,7 +30,11 @@ const privacyNote = slug === 'image-generate'
 ---
 
 <BaseLayout title={tool.title} description={tool.description} jsonLd={jsonLd} crumbs={[{ label: tool.name, href: `/tools/ai/${tool.slug}/` }]}>
-  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs} related={relatedTo(slug)} privacyNote={privacyNote}>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={tool.steps} faqs={tool.faqs} privacyNote={privacyNote}>
     <slot />
   </ToolPage>
+  <section aria-labelledby="related" class="mt-12 space-y-4">
+    <h2 id="related" class="text-2xl font-semibold">Related tools</h2>
+    <CardGrid items={toolCards(slug)} cols={2} label="Related tools" />
+  </section>
 </BaseLayout>
